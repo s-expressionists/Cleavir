@@ -5,7 +5,7 @@
    (:file "derive" :depends-on ("packages"))
    (:file "aux" :depends-on ("packages"))
    (:module "Type"
-    :depends-on ("aux" "derive" "packages")
+    :depends-on ("auxiliary" "derive" "packages")
     :components ((:file "types-and-classes")
                  (:file "data")
                  (:file "conditions")
