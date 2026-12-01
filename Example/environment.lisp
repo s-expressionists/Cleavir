@@ -52,7 +52,7 @@
 
 (defun proclaim-optimize (optimize env)
   (setf (optimize* env)
-        (policy:normalize-optimize (append optimize (optimize* env))
-                                   env)
+        (policy:normalize-optimize env
+                                   (append optimize (optimize* env)))
         (policy env)
-        (policy:compute-policy (optimize* env) env)))
+        (policy:compute-policy env (optimize* env))))

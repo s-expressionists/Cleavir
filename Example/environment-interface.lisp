@@ -93,6 +93,6 @@
 
 ;;; KLUDGE: CTYPE doesn't let us specify the type expander very well.
 (defmethod env:parse-compound-type-specifier (head rest env (sys example))
-  (ctype:specifier-ctype (cons head rest)))
+  (ctype:specifier-ctype env (cons head rest)))
 (defmethod env:parse-expanded-type-specifier (tspec env (sys example))
-  (ctype:specifier-ctype tspec))
+  (ctype:specifier-ctype env tspec))

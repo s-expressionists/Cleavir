@@ -73,7 +73,7 @@
 (defun compile-toplevel (ast system)
   (let* ((module (make-module))
          (irfun (compile-into-module ast module system)))
-    (set:nadjoinf (entry-points module) irfun)
+    (set:nadjoinf (bir:entry-points module) irfun)
     irfun))
 
 ;;; Returns a list of data, or :no-return, or one datum (representing mvalues).
