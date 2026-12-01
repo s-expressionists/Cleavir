@@ -75,6 +75,9 @@
         (values (env:type-expand system env (funcall expander typespec env)) t)
         (values typespec nil))))
 
+(defmethod ctype:typexpand ((client example) typespec env)
+  (env:type-expand client env typespec))
+
 (defmethod env:find-class (name (env environment) (system example)
                            &optional errorp)
   (cond ((gethash name (classes env)))
@@ -93,6 +96,6 @@
 
 ;;; KLUDGE: CTYPE doesn't let us specify the type expander very well.
 (defmethod env:parse-compound-type-specifier (head rest env (sys example))
-  (ctype:specifier-ctype sys env (cons head rest)))
+  (ctype:specifier-ctype sys (cons head rest) env))
 (defmethod env:parse-expanded-type-specifier (tspec env (sys example))
-  (ctype:specifier-ctype sys env tspec))
+  (ctype:specifier-ctype sys tspec env))
