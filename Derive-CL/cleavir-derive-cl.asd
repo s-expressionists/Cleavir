@@ -3,7 +3,7 @@
   :components
   ((:file "packages")
    (:file "derive" :depends-on ("packages"))
-   (:file "aux" :depends-on ("packages"))
+   (:file "auxiliary" :depends-on ("packages"))
    (:module "Type"
     :depends-on ("auxiliary" "derive" "packages")
     :components ((:file "types-and-classes")
@@ -17,4 +17,4 @@
                  (:file "sequences")
                  (:file "printer")
                  (:file "misc")))
-   (:file "bits-used" :depends-on ("aux" "derive" "packages"))))
+   (:file "bits-used" :depends-on ("auxiliary" "derive" "packages"))))
