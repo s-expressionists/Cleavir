@@ -1,10 +1,10 @@
 (in-package #:cleavir-example)
 
 (defmethod c-ctype:subtypep ((ct1 ctype:ctype) (ct2 ctype:ctype) (system example))
-  (ctype:subctypep ct1 ct2))
+  (ctype:subctypep system ct1 ct2))
 
 (defmethod c-ctype:values-subtypep ((ct1 ctype:cvalues) (ct2 ctype:cvalues) (sys example))
-  (ctype:subctypep ct1 ct2))
+  (ctype:subctypep sys ct1 ct2))
 
 (defmethod c-ctype:top ((sys example)) (ctype:top))
 (defmethod c-ctype:bottom ((sys example)) (ctype:bot))
@@ -16,19 +16,20 @@
 (defmethod c-ctype:bottom-p ((ctype ctype:ctype) (sys example)) (ctype:bot-p ctype))
 
 (defmethod c-ctype:conjoin/2 ((ct1 ctype:ctype) (ct2 ctype:ctype) (sys example))
-  (ctype:conjoin ct1 ct2))
+  (ctype:conjoin sys ct1 ct2))
 (defmethod c-ctype:disjoin/2 ((ct1 ctype:ctype) (ct2 ctype:ctype) (sys example))
-  (ctype:disjoin ct1 ct2))
+  (ctype:disjoin sys ct1 ct2))
 (defmethod c-ctype:wdisjoin/2 ((ct1 ctype:ctype) (ct2 ctype:ctype) (sys example))
   ;; KLUDGE
-  (ctype:disjoin ct1 ct2))
+  (ctype:disjoin sys ct1 ct2))
 
 (defmethod c-ctype:values-conjoin/2 ((ct1 ctype:ctype) (ct2 ctype:ctype) (sys example))
-  (ctype:conjoin ct1 ct2))
+  (ctype:conjoin sys ct1 ct2))
 (defmethod c-ctype:values-disjoin/2 ((ct1 ctype:ctype) (ct2 ctype:ctype) (sys example))
-  (ctype:disjoin ct1 ct2))
+  (ctype:disjoin sys ct1 ct2))
 
-(defmethod c-ctype:negate ((ctype ctype:ctype) (sys example)) (ctype:negate ctype))
+(defmethod c-ctype:negate ((ctype ctype:ctype) (sys example))
+  (ctype:negate sys ctype))
 
 (defmethod c-ctype:class ((class class) (sys example)) (ctype:cclass class))
 (defmethod c-ctype:cons ((car ctype:ctype) (cdr ctype:ctype) (sys example))
